@@ -8,3 +8,51 @@ Chess Dictionary Validator
   sent white or black, followed by 'pawn', 'knight', 'bishop', 'rook', 'queen', or
   'king'. This function should detect when a bug has resulted in an improper
   chess board.
+
+-----------------------------><-----------------------><---------------------------><-------------------------------------------------
+
+def isValidChessBoard(dic):
+
+    countdic = {
+        'wking':0, 'bking':0,
+        'wqueen':0, 'bqueen':0,
+        'wbishop':0, 'bbishop':0,
+        'wpawn':0, 'bpawn':0,
+        'wknight':0, 'bknight':0,
+        'wrook':0, 'brook':0
+    }
+
+    white = 0
+    black = 0
+
+    for key, value in dic.items():
+        if len(key) != 2:
+            return False
+        if key[0] not in '12345678':
+            return False
+        if key[1] not in 'abcdefgh':
+            return False
+        if value not in countdic:
+            return False
+        countdic[value] += 1
+        if value[0] == 'w':
+            white += 1
+        else:
+            black += 1
+    if countdic['wking'] != 1 or countdic['bking'] != 1:
+        return False
+    if countdic['wpawn'] > 8 or countdic['bpawn'] > 8:
+        return False
+    if white > 16 or black > 16:
+        return False
+    return True
+
+board = {
+    '1h': 'bking',
+    '6c': 'wqueen',
+    '2g': 'bbishop',
+    '5h': 'bqueen',
+    '3e': 'wking'
+}
+
+print(isValidChessBoard(board))
